@@ -14,6 +14,7 @@ fn main() -> eframe::Result {
             // provides image support
             egui_extras::install_image_loaders(&cc.egui_ctx);
 
+            // Box holds the MyApp concrete class.
             Ok(Box::<MyApp>::default())
         }),
     )
@@ -23,6 +24,7 @@ struct MyApp {
     name: String,
 }
 
+// 
 impl Default for MyApp {
     fn default() -> Self {
         Self {
@@ -31,10 +33,10 @@ impl Default for MyApp {
     }
 }
 
-
 impl eframe::App for MyApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        ui.heading(self.name.clone());
+        egui::CentralPanel::default().show(ui, |ui| {
+            ui.heading(self.name.clone());
+        });
     }
-
 }
